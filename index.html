@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recalling.ai - Premium AI Domain For Sale</title>
+  <meta name="description" content="Recalling.ai is a premium .ai domain available for purchase. Perfect for AI memory, retrieval, and recall technology startups.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --primary-dark: #4f46e5;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.4);
+      --bg: #0a0a0f;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.06);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(6, 182, 212, 0.06) 40%, transparent 70%);
+      z-index: 0;
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+
+    .bg-glow-2 {
+      position: fixed;
+      bottom: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
+      z-index: 0;
+      animation: pulseGlow 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { opacity: 0; transform: translateY(100vh) scale(0); }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary-light);
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .domain-name {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+
+    .domain-name .recall {
+      background: linear-gradient(135deg, var(--text) 0%, var(--text) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .domain-name .dot {
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .domain-name .ai {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.1rem 2.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      text-decoration: none;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.3), 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.4), 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .cta-button:hover::before {
+      opacity: 1;
+    }
+
+    .cta-button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-button svg {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .cta-button:hover svg {
+      transform: translateX(4px);
+    }
+
+    .cta-subtext {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fadeInUp 0.8s ease-out 0.5s both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--primary-light), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; height: 40px; }
+      50% { opacity: 1; height: 50px; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Value Section */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-title .gradient {
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Use Cases Grid */
+    .use-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .use-case {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .use-case::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(6, 182, 212, 0.05));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .use-case:hover {
+      border-color: rgba(99, 102, 241, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .use-case:hover::before {
+      opacity: 1;
+    }
+
+    .use-case-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .use-case h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .use-case p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      padding: 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 6rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Why Section */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .why-card:hover {
+      border-color: rgba(99, 102, 241, 0.15);
+    }
+
+    .why-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      text-align: center;
+      padding: 6rem 2rem 8rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .final-cta .domain-display {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text), var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .final-cta p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--primary-light);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .stats {
+        padding: 2rem 1.5rem;
+      }
+
+      .use-cases {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Animate on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Premium Domain Available
+      </div>
+
+      <h1 class="domain-name">
+        <span class="recall">Recalling</span><span class="dot">.</span><span class="ai">ai</span>
+      </h1>
+
+      <p class="tagline">
+        The perfect domain for the next breakthrough in AI memory, retrieval, and intelligent recall technology.
+      </p>
+
+      <div class="cta-group">
+        <a href="https://sedo.com/search/?member=3B-biwdAidcIlKUgkazpFZN9p8-xl4K2wzh-qXXx" class="cta-button" target="_blank" rel="noopener">
+          <span>Make an Offer</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <span class="cta-subtext">Secure this domain via Sedo &mdash; trusted by millions</span>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>Explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="section">
+      <div class="section-header reveal">
+        <div class="section-label">Endless Possibilities</div>
+        <h2 class="section-title">Build the Future of <span class="gradient">AI Memory</span></h2>
+      </div>
+
+      <div class="use-cases">
+        <div class="use-case reveal">
+          <div class="use-case-icon">&#129504;</div>
+          <h3>AI Memory Platforms</h3>
+          <p>Build the definitive platform for persistent AI memory &mdash; enabling language models to recall past conversations, preferences, and context with precision.</p>
+        </div>
+
+        <div class="use-case reveal">
+          <div class="use-case-icon">&#128269;</div>
+          <h3>Retrieval-Augmented Generation</h3>
+          <p>Power the next-gen RAG infrastructure. Recalling.ai is the natural brand for retrieval systems that supercharge LLM accuracy and grounding.</p>
+        </div>
+
+        <div class="use-case reveal">
+          <div class="use-case-icon">&#127899;</div>
+          <h3>Knowledge Management</h3>
+          <p>An enterprise AI assistant that recalls everything &mdash; from meeting notes to Slack threads to documents &mdash; and surfaces the right answer instantly.</p>
+        </div>
+
+        <div class="use-case reveal">
+          <div class="use-case-icon">&#128202;</div>
+          <h3>Personal AI Assistant</h3>
+          <p>A consumer AI that truly remembers you. Your preferences, your history, your life &mdash; recalled on demand to deliver a deeply personal experience.</p>
+        </div>
+
+        <div class="use-case reveal">
+          <div class="use-case-icon">&#9729;&#65039;</div>
+          <h3>Vector Database SaaS</h3>
+          <p>Brand a high-performance vector search and embedding storage platform &mdash; the infrastructure layer that powers AI recall at scale.</p>
+        </div>
+
+        <div class="use-case reveal">
+          <div class="use-case-icon">&#128161;</div>
+          <h3>AI Research Lab</h3>
+          <p>Name your research organization pushing the boundaries of machine memory, continual learning, and long-term context retention.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-value">$184B</div>
+          <div class="stat-label">AI Market Size by 2030</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">.ai</div>
+          <div class="stat-label">The defining TLD for AI brands</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2-word</div>
+          <div class="stat-label">Memorable, brandable name</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">10 chars</div>
+          <div class="stat-label">Short, clean, and powerful</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why This Domain -->
+    <section class="section">
+      <div class="section-header reveal">
+        <div class="section-label">Why Recalling.ai</div>
+        <h2 class="section-title">A Name That <span class="gradient">Sells Itself</span></h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <h3>Instantly Understood</h3>
+          <p>"Recalling" is a universally recognized English word. No explanation needed &mdash; customers immediately understand what your product does.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>SEO Powerhouse</h3>
+          <p>Exact-match for high-value keywords: "recalling AI," "AI recall," "AI memory." Rank from day one with a domain that matches search intent.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Premium .ai Extension</h3>
+          <p>The .ai TLD is the gold standard for AI companies. Combined with "Recalling," it creates an authoritative, category-defining brand.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Unforgettable Brand</h3>
+          <p>Say it once and it sticks. Easy to spell, easy to say, impossible to forget. The kind of domain that becomes a verb: "Just Recalling it."</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Massive Market Fit</h3>
+          <p>AI memory and retrieval is one of the fastest-growing segments. This domain sits at the exact intersection of demand and opportunity.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Investment Grade</h3>
+          <p>Premium .ai domains have appreciated 10x+ in recent years. Whether you build on it or hold it, this is a high-value digital asset.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <div class="reveal">
+        <div class="section-label">Don't Miss Out</div>
+        <div class="domain-display">Recalling.ai</div>
+        <p>Great domains don't stay available. Secure Recalling.ai today and own the brand that defines AI memory.</p>
+        <a href="https://sedo.com/search/?member=3B-biwdAidcIlKUgkazpFZN9p8-xl4K2wzh-qXXx" class="cta-button" target="_blank" rel="noopener">
+          <span>Buy This Domain</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>This domain is listed for sale via <a href="https://sedo.com/search/?member=3B-biwdAidcIlKUgkazpFZN9p8-xl4K2wzh-qXXx" target="_blank" rel="noopener">Sedo</a> &mdash; the world's largest domain marketplace.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = Math.random() * 10 + 's';
+      p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+      container.appendChild(p);
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
